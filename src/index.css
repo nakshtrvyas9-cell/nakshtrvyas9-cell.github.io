@@ -1,0 +1,729 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* ═══════════════════════════════════════════════════════════
+   ELEGANCE — "Tactile Obsidian" Design System
+   Tailwind CSS 4 @theme tokens
+   ═══════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Obsidian Palette (backgrounds) ── */
+  --color-obsidian: #0d0d0d;
+  --color-obsidian-card: #090909;
+  --color-obsidian-surface: #111111;
+  --color-obsidian-elevated: #171717;
+
+  /* ── Champagne Gold Palette (accents) ── */
+  /* Refined, less saturated Orange-Gold */
+  --color-champagne: #d9822b; /* Professional, desaturated base orange */
+  --color-champagne-light: #f5a34d; /* Soft highlight orange */
+  --color-champagne-dark: #b36b24; /* Rich, earthy orange for hover states */
+  --color-champagne-muted: #8a8a8a;
+
+  /* /* ── Typography 121212/ */
+  --font-serif: "Sansation", Georgia, "Times New Roman", sans-serif;
+  --font-sans: "Montserrat", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* ── Luxury Easing ── */
+  --ease-luxury: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ── Base Typography ── */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-obsidian);
+  color: #e5e5e5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CINEMATIC FILM GRAIN OVERLAY
+   Subtle animated noise texture on digital blacks.
+   Uses an inline SVG feTurbulence filter for zero-asset grain.
+   ═══════════════════════════════════════════════════════════ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ── Smooth Scroll Behavior ── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Lenis Smooth Scroll Preparation ── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ── Global Selection ── */
+::selection {
+  background-color: var(--color-champagne);
+  color: var(--color-obsidian);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LUXURY UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════ */
+
+/* Applies the signature luxury easing to all transitions */
+.ease-luxury {
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Champagne gold text gradient (reusable) */
+.text-gradient-champagne {
+  background: linear-gradient(135deg, #e8d48b 0%, #d4af37 50%, #b8960f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+   ═══════════════════════════════════════════════════════════ */
+
+/* Message toast fade-in / fade-out */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.5s ease-in;
+}
+
+/* Scroll-triggered reveal: slides up from below with opacity */
+@keyframes reveal-up {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal-up {
+  animation: reveal-up 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Text wipe reveal via clip-path */
+@keyframes reveal-text {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.animate-reveal-text {
+  animation: reveal-text 1s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Scale-down reveal for images (starts zoomed, settles) */
+@keyframes scale-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-reveal {
+  animation: scale-reveal 1.2s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Brand carousel infinite scroll */
+@keyframes infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* StatsCard shine sweep */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.brand-scroll-wrapper {
+  display: inline-block;
+  width: 100%;
+}
+
+.brand-scroll-track {
+  animation: infinite-scroll 30s linear infinite;
+  width: max-content;
+}
+
+.brand-scroll-wrapper:hover .brand-scroll-track {
+  animation-play-state: paused;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CUSTOM SCROLLBAR — Obsidian + Champagne
+   ═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Custom scrollbar for filter panel and tables */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0d0d0d;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-champagne);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BOOKING / APPOINTMENT — Shared "Tactile Obsidian" UI
+   ═══════════════════════════════════════════════════════════ */
+.booking-card {
+  position: relative;
+  background: linear-gradient(160deg, #161616 0%, #101010 55%, #0c0c0c 100%);
+  border: 1px solid rgba(217, 130, 43, 0.22);
+  border-radius: 16px;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.booking-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(217, 130, 43, 0.8), transparent);
+}
+
+.booking-eyebrow {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+  margin-bottom: 0.5rem;
+}
+
+.booking-title {
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.booking-title span {
+  color: var(--color-champagne);
+}
+
+.booking-subtitle {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-champagne-muted);
+  line-height: 1.5;
+}
+
+.booking-divider {
+  height: 1px;
+  margin: 1.25rem 0 1.5rem;
+  background: linear-gradient(90deg, rgba(217, 130, 43, 0.35), rgba(255, 255, 255, 0.06));
+}
+
+/* Stepper */
+.booking-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.booking-step {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.3s var(--ease-luxury);
+  text-align: left;
+}
+
+.booking-step__num {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.45);
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.booking-step__label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.booking-step.is-active {
+  border-color: rgba(217, 130, 43, 0.6);
+  background: rgba(217, 130, 43, 0.09);
+}
+
+.booking-step.is-active .booking-step__num {
+  background: var(--color-champagne);
+  border-color: var(--color-champagne);
+  color: #0d0d0d;
+}
+
+.booking-step.is-active .booking-step__label {
+  color: var(--color-champagne-light);
+}
+
+.booking-step.is-done {
+  border-color: rgba(217, 130, 43, 0.28);
+}
+
+.booking-step.is-done .booking-step__num {
+  border-color: rgba(217, 130, 43, 0.55);
+  background: rgba(217, 130, 43, 0.12);
+  color: var(--color-champagne-light);
+}
+
+.booking-step.is-done .booking-step__label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Fields */
+.booking-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-champagne-muted);
+  margin-bottom: 0.5rem;
+}
+
+.booking-input {
+  width: 100%;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  color: #f2f2f2;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.25s var(--ease-luxury);
+  color-scheme: dark;
+}
+
+.booking-input::placeholder {
+  color: rgba(138, 138, 138, 0.65);
+  font-weight: 500;
+}
+
+.booking-input:hover {
+  border-color: rgba(217, 130, 43, 0.45);
+}
+
+.booking-input:focus {
+  outline: none;
+  border-color: var(--color-champagne);
+  box-shadow: 0 0 0 3px rgba(217, 130, 43, 0.14);
+}
+
+.booking-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(217, 130, 43, 0.06);
+  border: 1px solid rgba(217, 130, 43, 0.18);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--color-champagne-muted);
+}
+
+.booking-hint strong {
+  color: var(--color-champagne-light);
+  font-weight: 700;
+}
+
+/* Category tabs & service tiles */
+.booking-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.booking-tab {
+  padding: 0.48rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-luxury);
+}
+
+.booking-tab:hover {
+  border-color: rgba(217, 130, 43, 0.5);
+  color: #ffffff;
+}
+
+.booking-tab.is-active {
+  background: rgba(217, 130, 43, 0.16);
+  border-color: var(--color-champagne);
+  color: var(--color-champagne-light);
+}
+
+.booking-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 480px) {
+  .booking-service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.booking-service-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-luxury);
+}
+
+.booking-service-tile:hover {
+  border-color: rgba(217, 130, 43, 0.5);
+  background: rgba(217, 130, 43, 0.05);
+  transform: translateY(-1px);
+}
+
+.booking-service-tile.is-selected {
+  border-color: var(--color-champagne);
+  background: rgba(217, 130, 43, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(217, 130, 43, 0.18);
+}
+
+.booking-service-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #eaeaea;
+  line-height: 1.25;
+}
+
+.booking-service-price {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--color-champagne-light);
+  margin-top: 0.15rem;
+}
+
+.booking-service-check {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  color: transparent;
+  transition: all 0.2s;
+}
+
+.booking-service-tile.is-selected .booking-service-check {
+  background: var(--color-champagne);
+  border-color: var(--color-champagne);
+  color: #0d0d0d;
+}
+
+/* Chips & buttons */
+.booking-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.booking-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(217, 130, 43, 0.12);
+  border: 1px solid rgba(217, 130, 43, 0.35);
+  color: var(--color-champagne-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.booking-chip button {
+  color: inherit;
+  opacity: 0.75;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+
+.booking-chip button:hover {
+  opacity: 1;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.booking-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.35rem;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-luxury);
+  border: 1px solid transparent;
+}
+
+.booking-btn--primary {
+  flex: 1;
+  background: linear-gradient(135deg, var(--color-champagne-light), var(--color-champagne));
+  color: #0d0d0d;
+  box-shadow: 0 10px 28px rgba(217, 130, 43, 0.2);
+}
+
+.booking-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(217, 130, 43, 0.34);
+  filter: brightness(1.06);
+}
+
+.booking-btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.booking-btn--ghost:hover {
+  border-color: var(--color-champagne);
+  color: var(--color-champagne-light);
+}
+
+/* Summary / aside */
+.booking-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.booking-summary {
+  background: linear-gradient(160deg, #161616 0%, #0e0e0e 100%);
+  border: 1px solid rgba(217, 130, 43, 0.22);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+}
+
+.booking-summary__title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.booking-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1rem 0;
+  min-height: 3rem;
+}
+
+.booking-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.booking-summary-row span:last-child {
+  color: var(--color-champagne-light);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.booking-summary-empty {
+  font-size: 0.8rem;
+  color: rgba(138, 138, 138, 0.8);
+  font-style: italic;
+}
+
+.booking-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.booking-total span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-champagne-muted);
+}
+
+.booking-total strong {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--color-champagne);
+}
+
+.booking-info {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 1.35rem 1.5rem;
+  font-size: 0.8rem;
+  color: var(--color-champagne-muted);
+  line-height: 1.6;
+}
+
+.booking-info h4 {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
