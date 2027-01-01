@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -18,7 +18,6 @@ import {
 } from 'lucide-react'
 
 import barberImg from '../assets/BARBER.webp'
-import Landing from '../assets/Landing.webp'
 import salonHero from '../assets/salon-hero.webp'
 import salonInterior from '../assets/salon-interior.webp'
 import serviceHaircut from '../assets/services/service-haircut.webp'
@@ -36,13 +35,30 @@ import { customerReviews } from '../data/reviews.js'
 import { sampleImages } from '../data/sample-images.js'
 import BrandCarousel from '../Components/BrandCarousel.jsx'
 import Header from '../Components/Header.jsx'
-import HeroCanvas from '../Components/HeroCanvas.jsx'
+// three.js is ~600KB — split it out of the Home chunk and defer it until the
+// browser is idle so it never blocks first paint / LCP.
+const HeroCanvas = lazy(() => import('../Components/HeroCanvas.jsx'))
 import { useMagnetic } from '../hooks/useMagnetic.jsx'
 import { Link } from 'react-router-dom'
 import { useStaff } from '../Context/StaffContext.jsx'
 
 function Home() {
     const heroRef = useRef(null)
+    const [showHeroCanvas, setShowHeroCanvas] = useState(false)
+
+    // Defer the WebGL particle layer until the browser is idle (or after LCP),
+    // so three.js download/parse never delays first paint. Animation is unchanged.
+    useEffect(() => {
+        let cancelled = false
+        const start = () => { if (!cancelled) setShowHeroCanvas(true) }
+        const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500))
+        const id = schedule(start, { timeout: 4000 })
+        return () => {
+            cancelled = true
+            if (window.cancelIdleCallback) window.cancelIdleCallback(id)
+            else clearTimeout(id)
+        }
+    }, [])
 
     // Initialize Magnetic interaction engine
     useMagnetic();
@@ -325,7 +341,11 @@ function Home() {
                 ></div>
 
                 {/* 3D WebGL Background Layer (Embers/Dust) renders right on top of background */}
-                <HeroCanvas />
+                {showHeroCanvas && (
+                    <Suspense fallback={null}>
+                        <HeroCanvas />
+                    </Suspense>
+                )}
 
                 {/* Cinematic Gradient Overlay (Fog) — full coverage on mobile, left-heavy on desktop */}
                 <div className="absolute inset-0 z-2 bg-obsidian/80 sm:bg-transparent pointer-events-none" style={{
@@ -407,6 +427,10 @@ function Home() {
                                     <img
                                         src={barberImg}
                                         alt="Professional Barber"
+                                        width="1400"
+                                        height="1400"
+                                        fetchPriority="high"
+                                        decoding="async"
                                         className="w-full h-auto object-contain transition-transform duration-1200 ease-luxury hover:scale-[1.03]"
                                     />
                                 </div>
@@ -458,6 +482,9 @@ function Home() {
                     src={salonInterior}
                     alt="Inside Elegance Salon — premium grooming interior"
                     loading="lazy"
+                    decoding="async"
+                    width="1440"
+                    height="402"
                     className="absolute inset-0 w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-transparent pointer-events-none"></div>
@@ -646,6 +673,8 @@ function Home() {
                                         <img
                                             src={member.avatar || barberImg}
                                             alt={member.name}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="artisan-portrait absolute inset-0 w-full h-full object-cover z-10 filter grayscale pointer-events-none"
                                         />
 

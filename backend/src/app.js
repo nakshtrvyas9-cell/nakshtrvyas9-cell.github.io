@@ -1,9 +1,11 @@
 import express from 'express'
+import compression from 'compression'
 import cookieParser from 'cookie-parser'
 import { env } from './config/env.js'
 import { prisma } from './config/prisma.js'
 import { asyncHandler } from './utils/asyncHandler.js'
 import { sendSuccess } from './utils/response.js'
+import { publicCache } from './middleware/cache.js'
 import {
   securityHeaders, corsMiddleware, httpLogger, globalRateLimit
 } from './middleware/security.js'
@@ -23,6 +25,8 @@ const app = express()
 app.set('trust proxy', 1)
 app.disable('x-powered-by')
 
+// gzip/deflate — biggest win for JSON API payload sizes
+app.use(compression())
 app.use(securityHeaders)
 app.use(corsMiddleware)
 app.use(httpLogger)
@@ -43,10 +47,11 @@ const api = express.Router()
 api.get('/health', healthCheck)
 api.use('/auth', authRoutes)
 api.use('/users', userRoutes)
-api.use('/services', serviceRoutes)
-api.use('/staff', staffRoutes)
+// Read-only public catalog endpoints: 60s shared cache (see middleware/cache.js)
+api.use('/services', publicCache(60), serviceRoutes)
+api.use('/staff', publicCache(60), staffRoutes)
 api.use('/appointments', appointmentRoutes)
-api.use('/reviews', reviewRoutes)
+api.use('/reviews', publicCache(60), reviewRoutes)
 api.use('/inventory', inventoryRoutes)
 api.use('/admin', dashboardRoutes)
 
