@@ -124,7 +124,8 @@ body.editorial-public header .account button {
   border-radius: 30px !important;
   font-size: 14px !important;
 }
-body.editorial-public header .account svg { color: #111 !important; }
+body.editorial-public header .account svg,
+body.editorial-public header .account button.text-white svg { color: #111 !important; }
 body.editorial-public header .account .border-b { border-color: #111 !important; }
 /* Mobile drawer */
 body.editorial-public header .fixed.inset-0.bg-obsidian,

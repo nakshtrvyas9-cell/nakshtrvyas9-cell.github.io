@@ -25,9 +25,9 @@ function Footer() {
                   <h3 className="text-base font-semibold text-ink mb-4">Explore</h3>
                   <ul className="space-y-2 text-sm text-mute">
                     <li><button onClick={() => goToSection('services')} className="hover:text-ink hover:underline">Services</button></li>
-                    <li><button onClick={() => goToSection('appointment')} className="hover:text-ink hover:underline">Book Appointment</button></li>
                     <li><button onClick={() => goToSection('reviews')} className="hover:text-ink hover:underline">Reviews</button></li>
                     <li><NavLink to="/contact" className="hover:text-ink hover:underline">Contact</NavLink></li>
+                    <li><button onClick={() => goToSection('appointment')} className="hover:text-ink hover:underline">Book Appointment</button></li>
                   </ul>
                 </div>
                 <div>

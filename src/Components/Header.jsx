@@ -145,21 +145,21 @@ function Header({ bgImage = "bg-transparent" }) {
                                     Contact
                                 </NavLink>
                             </li>
+                            <li>
+                                <a
+                                    href="#appointment"
+                                    onClick={(e) => {
+                                        e.preventDefault()
+                                        goToSection('appointment')
+                                    }}
+                                    className='text-white hover:text-champagne transition-colors'
+                                >
+                                    Book Appointment
+                                </a>
+                            </li>
                         </ul>
                         {/* Actions section */}
                         <div className="flex items-center gap-6">
-                            {/* Book Appointment Button */}
-                            <a
-                                href="#services"
-                                onClick={(e) => {
-                                    e.preventDefault()
-                                    goToSection('appointment')
-                                }}
-                                className="editorial-pill editorial-pill--primary hidden lg:flex items-center font-bold uppercase tracking-widest text-xs whitespace-nowrap group"
-                            >
-                                Book Appointment
-                            </a>
-
                             {/* account section */}
                             <div className="account relative">
                                 {isAuthenticated ? (
@@ -350,8 +350,22 @@ function Header({ bgImage = "bg-transparent" }) {
                                         </a>
                                     </li>
                                     <li>
+                                        <NavLink
+                                            to="/contact"
+                                            onClick={closeMobileMenu}
+                                            className={({ isActive }) =>
+                                                `block py-4 px-4 uppercase tracking-wide border-l-4 transition-all duration-300 ${isActive ? 'text-champagne border-champagne' : 'text-gray-300 border-transparent hover:text-champagne hover:border-champagne hover:bg-gray-900/30 hover:translate-x-2'}`
+                                            }
+                                        >
+                                            <span className="flex items-center gap-3">
+                                                <i className="fas fa-envelope w-5"></i>
+                                                Contact
+                                            </span>
+                                        </NavLink>
+                                    </li>
+                                    <li>
                                         <a
-                                            href="#services"
+                                            href="#appointment"
                                             onClick={(e) => {
                                                 e.preventDefault()
                                                 goToSection('appointment')
