@@ -328,6 +328,15 @@ body.editorial-public button[class*="bg-champagne"]:active {
 body.editorial-public a[class*="from-obsidian-elevated"],
 body.editorial-public a[class*="border-champagne/10"] { border-radius: 0 !important; }
 
+/* Full-bleed salon interior campaign band */
+body.editorial-public .salon-showcase {
+  background: #111111 !important;
+}
+body.editorial-public .salon-showcase h2,
+body.editorial-public .salon-showcase span,
+body.editorial-public .salon-showcase a { color: #ffffff !important; }
+body.editorial-public .salon-showcase a.editorial-pill { color: #111111 !important; background: #ffffff !important; }
+
 /* About section: official brand lockup */
 body.editorial-public .manifesto-line { font-family: var(--font-ui) !important; }
 body.editorial-public .manifesto-line span[class*="bg-clip-text"] {

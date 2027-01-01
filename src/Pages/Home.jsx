@@ -20,6 +20,8 @@ import {
 import barberImg from '../assets/BARBER.webp'
 import Landing from '../assets/Landing.webp'
 import About from '../assets/About.webp'
+import salonHero from '../assets/salon-hero.webp'
+import salonInterior from '../assets/salon-interior.webp'
 import BrandLogo from '../Components/BrandLogo.jsx'
 import serviceHaircut from '../assets/services/service-haircut.webp'
 import serviceStyling from '../assets/services/service-styling.webp'
@@ -369,7 +371,7 @@ function Home() {
                 <div
                     className="absolute inset-0 z-0"
                     style={{
-                        backgroundImage: `url(${Landing})`,
+                        backgroundImage: `url(${salonHero})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                         backgroundRepeat: 'no-repeat'
@@ -381,7 +383,7 @@ function Home() {
 
                 {/* Cinematic Gradient Overlay (Fog) — full coverage on mobile, left-heavy on desktop */}
                 <div className="absolute inset-0 z-2 bg-obsidian/80 sm:bg-transparent pointer-events-none" style={{
-                    background: 'linear-gradient(105deg, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.85) 35%, rgba(5,5,5,0.4) 65%, rgba(5,5,5,0.2) 100%)'
+                    background: 'linear-gradient(105deg, rgba(5,5,5,0.72) 0%, rgba(5,5,5,0.55) 42%, rgba(5,5,5,0.22) 75%, rgba(5,5,5,0.08) 100%)'
                 }}></div>
 
                 {/* ── Hero Content Grid ── */}
@@ -590,6 +592,29 @@ function Home() {
                             </div>
 
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══════════════════════ SALON INTERIOR — Editorial Campaign Band ═══════════════════════ */}
+            <section className="salon-showcase relative w-full h-[340px] sm:h-[420px] lg:h-[520px] overflow-hidden bg-ink">
+                <img
+                    src={salonInterior}
+                    alt="Inside Elegance Salon — premium grooming interior"
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-transparent pointer-events-none"></div>
+                <div className="relative h-full max-w-[1440px] mx-auto px-6 lg:px-20 flex flex-col justify-end pb-8 sm:pb-12">
+                    <span className="text-white/80 text-xs tracking-[0.18em] uppercase mb-3">Inside Elegance</span>
+                    <div className="flex flex-wrap items-center gap-4">
+                        <h2 className="text-2xl sm:text-4xl font-medium uppercase text-white tracking-tight">The Salon</h2>
+                        <a
+                            href="#appointment"
+                            className="editorial-pill inline-flex items-center gap-2 h-12 px-7 bg-white text-ink text-sm font-medium"
+                        >
+                            Book a Visit <ArrowRight className="w-4 h-4" />
+                        </a>
                     </div>
                 </div>
             </section>
