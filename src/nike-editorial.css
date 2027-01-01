@@ -323,6 +323,29 @@ body.editorial-public button[class*="bg-champagne"]:active {
 body.editorial-public a[class*="from-obsidian-elevated"],
 body.editorial-public a[class*="border-champagne/10"] { border-radius: 0 !important; }
 
+/* About section: official brand lockup */
+body.editorial-public .manifesto-line { font-family: var(--font-ui) !important; }
+body.editorial-public .manifesto-line span[class*="bg-clip-text"] {
+  background: none !important;
+  -webkit-text-fill-color: var(--color-ink) !important;
+  color: var(--color-ink) !important;
+}
+body.editorial-public .about-brand-logo { border-color: var(--color-hairline) !important; }
+body.editorial-public .about-brand-logo svg { color: #111111 !important; }
+body.editorial-public .about-brand-logo span { color: var(--color-mute) !important; font-weight: 500 !important; letter-spacing: 0.08em !important; }
+body.editorial-public .about-brand-logo span:first-of-type { color: #111111 !important; }
+body.editorial-public .about-bg-text { color: rgba(17, 17, 17, 0.035) !important; }
+body.editorial-public .heritage-card {
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid var(--color-hairline-soft) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+body.editorial-public .heritage-card p { color: #111111 !important; font-family: var(--font-ui) !important; }
+body.editorial-public .heritage-card p:first-child { color: var(--color-mute) !important; font-size: 12px !important; letter-spacing: 0.12em !important; }
+body.editorial-public .heritage-card div { background: var(--color-hairline) !important; }
+
 /* ── Contact / Artisan hero banners ── */
 body.editorial-public main h1 {
   font-family: var(--font-campaign) !important;

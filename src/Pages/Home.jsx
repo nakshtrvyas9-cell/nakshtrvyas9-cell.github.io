@@ -20,6 +20,7 @@ import {
 import barberImg from '../assets/BARBER.webp'
 import Landing from '../assets/Landing.webp'
 import About from '../assets/About.webp'
+import BrandLogo from '../Components/BrandLogo.jsx'
 import serviceHaircut from '../assets/services/service-haircut.webp'
 import serviceStyling from '../assets/services/service-styling.webp'
 import serviceColoring from '../assets/services/service-coloring.webp'
@@ -541,6 +542,15 @@ function Home() {
 
                         {/* Right Column: Brand Manifesto */}
                         <div className="md:col-span-12 lg:col-span-6 flex flex-col justify-center mt-12 md:mt-0 md:pl-8 lg:pl-16">
+
+                            {/* Official Elegance Brand Logo */}
+                            <div className="manifesto-line about-brand-logo flex items-center gap-5 mb-8 pb-6 border-b border-champagne/30">
+                                <BrandLogo width={132} height={62} className="text-champagne shrink-0" />
+                                <div className="flex flex-col gap-1">
+                                    <span className="font-sans text-champagne text-[10px] tracking-[0.3em] uppercase font-bold">Elegance Salon</span>
+                                    <span className="font-sans text-white/50 text-xs tracking-widest uppercase">Est. 2011 · Lahore</span>
+                                </div>
+                            </div>
 
                             <h3 className="manifesto-line font-serif italic text-champagne text-2xl lg:text-3xl font-light mb-6">
                                 Our Philosophy
