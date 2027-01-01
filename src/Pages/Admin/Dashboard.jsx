@@ -18,6 +18,7 @@ import AppointmentMenu from '../../Components/AdminPanel Components/AppointmentM
 import EditAppointmentModal from '../../Components/AdminPanel Components/EditAppointmentModal'
 import ViewAppointmentModal from '../../Components/AdminPanel Components/ViewAppointmentModal'
 import { useStaff } from '../../Context/StaffContext'
+import { api } from '../../api/client'
 
 function Dashboard() {
     const { appointments } = useAppointment()
@@ -27,6 +28,7 @@ function Dashboard() {
     const [totalRevenue, setTotalRevenue] = useState(0)
     const [editingAppointment, setEditingAppointment] = useState(null)
     const [viewingAppointment, setViewingAppointment] = useState(null)
+    const [products, setProducts] = useState([])
 
     const handleEdit = (appointment) => {
         setEditingAppointment(appointment)
@@ -73,6 +75,16 @@ function Dashboard() {
         setTotalRevenue(total)
     }, [appointments])
 
+    useEffect(() => {
+        let active = true
+        api.get('/admin/inventory?limit=100')
+            .then(res => { if (active) setProducts(res?.data || []) })
+            .catch(() => {})
+        return () => { active = false }
+    }, [])
+
+    const lowStockCount = products.filter(p => p.low || p.critical).length
+
     return (
         <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6 lg:space-y-8 px-0 sm:px-2 lg:px-8 py-2 sm:py-4 lg:py-0">
             {/* Stats Grid */}
@@ -97,8 +109,8 @@ function Dashboard() {
                 />
                 <StatsCard
                     title="Low Stock Items"
-                    value="12"
-                    change="-2 Items"
+                    value={lowStockCount}
+                    change={`${lowStockCount} Items`}
                     positive={false}
                     icon={<AlertCircle size={24} />}
                     color="text-red-500"
@@ -242,10 +254,19 @@ function Dashboard() {
                         </button>
                     </div>
                     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 flex-1">
-                        <InventoryItem name="Premium Shampoo" stock={85} max={100} image="https://placehold.co/100x100/222/FFF?text=S" />
-                        <InventoryItem name="Matte Wax" stock={35} max={100} image="https://placehold.co/100x100/222/FFF?text=W" />
-                        <InventoryItem name="Beard Oil" stock={12} max={100} low image="https://placehold.co/100x100/222/FFF?text=O" />
-                        <InventoryItem name="Hair Color Dye" stock={5} max={100} critical image="https://placehold.co/100x100/222/FFF?text=D" />
+                        {products.length > 0 ? products.slice(0, 4).map(product => (
+                            <InventoryItem
+                                key={product.id}
+                                name={product.name}
+                                stock={product.quantity}
+                                max={100}
+                                low={product.low}
+                                critical={product.critical}
+                                image={product.image || `https://placehold.co/100x100/222/FFF?text=${encodeURIComponent(product.name.slice(0, 1))}`}
+                            />
+                        )) : (
+                            <p className="text-sm text-champagne-muted">No inventory products yet.</p>
+                        )}
                     </div>
                 </div>
 

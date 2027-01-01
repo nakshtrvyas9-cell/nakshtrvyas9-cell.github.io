@@ -1,0 +1,19 @@
+import { PrismaClient } from '@prisma/client'
+import { env } from './env.js'
+
+const databaseUrl = env.isTest && env.TEST_DATABASE_URL
+  ? env.TEST_DATABASE_URL
+  : env.DATABASE_URL
+
+export const prisma = new PrismaClient({
+  datasources: { db: { url: databaseUrl } },
+  log: env.isProduction ? ['error', 'warn'] : ['error', 'warn']
+})
+
+export async function connectDatabase() {
+  await prisma.$connect()
+}
+
+export async function disconnectDatabase() {
+  await prisma.$disconnect()
+}
