@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../Context/AuthContext.jsx'
 import { useMessage } from '../Context/MessageContext.jsx'
-import { Link } from 'react-router-dom'
 
 function RegisterInput() {
     const [fullname, setFullname] = useState('')
@@ -64,9 +63,6 @@ function RegisterInput() {
                         <input type="submit" value="Create Account" className="w-full border-4 sm:border-6 border-champagne hover:border-white text-white font-black p-2 sm:p-3 px-4 sm:px-6 hover:bg-[#d28127] transition-colors cursor-pointer uppercase text-base sm:text-lg md:text-xl" />
                     </div>
                     {message && <p className="mt-3 text-center text-champagne">{message}</p>}
-                    <div className="no-account mt-4 sm:mt-5 md:mt-6">
-                        <p className="text-center font-bold text-xs sm:text-sm md:text-base text-[#454545] tracking-tighter">Already have an account? <Link to="/login" className='text-champagne'>Sign In</Link></p>
-                    </div>
                 </form>
             </div>
         </div>

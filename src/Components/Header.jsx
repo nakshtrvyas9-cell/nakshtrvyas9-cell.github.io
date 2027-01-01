@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+﻿import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { useAuth } from '../Context/AuthContext.jsx'
 import BrandLogo from './BrandLogo.jsx'
@@ -106,6 +106,18 @@ function Header({ bgImage = "bg-transparent" }) {
                                     className='text-white hover:text-champagne transition-colors'
                                 >
                                     Services
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="#about"
+                                    onClick={(e) => {
+                                        e.preventDefault()
+                                        goToSection('about')
+                                    }}
+                                    className='text-white hover:text-champagne transition-colors'
+                                >
+                                    About
                                 </a>
                             </li>
                             <li>
@@ -247,7 +259,7 @@ function Header({ bgImage = "bg-transparent" }) {
                                         )}
                                     </div>
                                 ) : (
-                                    <Link to="/login" className="flex items-center gap-2 border-b border-champagne/80 px-5 py-2 text-white hover:text-champagne hover:border-champagne transition-all duration-300 group">
+                                    <Link to="/register" className="flex items-center gap-2 border-b border-champagne/80 px-5 py-2 text-white hover:text-champagne hover:border-champagne transition-all duration-300 group">
                                         <i className="fas fa-user text-sm group-hover:text-champagne transition-colors text-champagne"></i>
                                         <span className="text-xs font-bold tracking-widest uppercase">Login</span>
                                     </Link>
@@ -303,6 +315,22 @@ function Header({ bgImage = "bg-transparent" }) {
                                             <span className="flex items-center gap-3">
                                                 <i className="fas fa-cut w-5"></i>
                                                 Services
+                                            </span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="#about"
+                                            onClick={(e) => {
+                                                e.preventDefault()
+                                                goToSection('about')
+                                                closeMobileMenu()
+                                            }}
+                                            className='block py-4 px-4 uppercase tracking-wide border-l-4 transition-all duration-300 text-gray-300 border-transparent hover:text-champagne hover:border-champagne hover:bg-gray-900/30 hover:translate-x-2'
+                                        >
+                                            <span className="flex items-center gap-3">
+                                                <i className="fas fa-cut w-5"></i>
+                                                About
                                             </span>
                                         </a>
                                     </li>
@@ -429,7 +457,7 @@ function Header({ bgImage = "bg-transparent" }) {
                                         </div>
                                     ) : (
                                         <Link
-                                            to="/login"
+                                            to="/register"
                                             onClick={closeMobileMenu}
                                             className="group block"
                                         >

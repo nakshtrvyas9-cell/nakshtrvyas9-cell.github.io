@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+﻿import { Link, NavLink, useNavigate } from 'react-router-dom'
 import BrandLogo from './BrandLogo.jsx'
 
 
@@ -20,7 +20,7 @@ function Footer() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-hairline">
                 <div className="col-span-2 md:col-span-1">
                   <h3 className="text-base font-semibold text-ink mb-4">Elegance</h3>
-                  <p className="text-sm text-mute leading-relaxed">Est. 2011 — Gentlemen's Grooming. Precision craft, modern edge.</p>
+                  <p className="text-sm text-mute leading-relaxed">Est. 2011 â€” Gentlemen's Grooming. Precision craft, modern edge.</p>
                 </div>
                 <div>
                   <h3 className="text-base font-semibold text-ink mb-4">Explore</h3>
@@ -36,7 +36,8 @@ function Footer() {
                   <ul className="space-y-2 text-sm text-mute">
                     <li><a href="tel:+923001234567" className="hover:text-ink hover:underline">+92 300 1234567</a></li>
                     <li><a href="mailto:info@elegance.com" className="hover:text-ink hover:underline">info@elegance.com</a></li>
-                    <li><NavLink to="/login" className="hover:text-ink hover:underline">Sign In</NavLink></li>
+                    <li><button onClick={() => goToSection('about')} className="hover:text-ink hover:underline">Our Story</button></li>
+                    <li><NavLink to="/register" className="hover:text-ink hover:underline">Sign In</NavLink></li>
                   </ul>
                 </div>
                 <div>
@@ -50,7 +51,7 @@ function Footer() {
               </div>
               <div className="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[9px] text-mute">
                 <span>&copy; {new Date().getFullYear()} Elegance Salon. All rights reserved.</span>
-                <span>123 Main Street, Gulberg III, Lahore · Mon–Sat 11:00 AM – 8:00 PM</span>
+                <span>123 Main Street, Gulberg III, Lahore Â· Monâ€“Sat 11:00 AM â€“ 8:00 PM</span>
               </div>
             </div>
             {/* Legacy compact brand footer (hidden in editorial mode) */}

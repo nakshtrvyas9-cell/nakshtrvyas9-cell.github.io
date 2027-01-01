@@ -14,7 +14,6 @@ import ProtectedRoute from './Components/ProtectedRoute.jsx';
 const Home = lazy(() => import('./Pages/Home'));
 const ArtisanProfile = lazy(() => import('./Pages/ArtisanProfile'));
 const Contact = lazy(() => import('./Pages/Contact'));
-const Login = lazy(() => import('./Pages/Login'));
 const Register = lazy(() => import('./Pages/Register'));
 const Account = lazy(() => import('./Pages/User Panel/Account'));
 const Dashboard = lazy(() => import('./Pages/Admin/Dashboard'));
@@ -47,11 +46,7 @@ const Router = createBrowserRouter(
             <Contact />
           </Suspense>
         } />
-        <Route path='/login' element={
-          <Suspense fallback={<LoadingSpinner />}>
-            <Login />
-          </Suspense>
-        } />
+        <Route path='/login' element={<Navigate to='/register' replace />} />
         <Route path='/register' element={
           <Suspense fallback={<LoadingSpinner />}>
             <Register />
