@@ -588,6 +588,11 @@ body.editorial-public footer p { color: var(--color-mute) !important; }
 
 /* ── Responsive display scale: 96 → 64 → 48 ── */
 @media (max-width: 1023px) {
+  /* Collapse desktop nav into drawer below 1024px so 5 links never wrap over the hero */
+  body.editorial-public header .pages { display: none !important; }
+  body.editorial-public header button[aria-label="Toggle mobile menu"] { display: block !important; }
+}
+@media (max-width: 1023px) {
   body.editorial-public #main-hero .heading-text h1,
   body.editorial-public #main-hero .heading-text h2,
   body.editorial-public #main-hero .heading-text h3,
