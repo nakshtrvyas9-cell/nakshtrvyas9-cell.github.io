@@ -188,16 +188,6 @@ html.lenis body {
   animation: scale-reveal 1.2s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
-/* Brand carousel infinite scroll */
-@keyframes infinite-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
 /* StatsCard shine sweep */
 @keyframes shine-sweep {
   0% {
@@ -206,20 +196,6 @@ html.lenis body {
   100% {
     transform: translateX(220%);
   }
-}
-
-.brand-scroll-wrapper {
-  display: inline-block;
-  width: 100%;
-}
-
-.brand-scroll-track {
-  animation: infinite-scroll 30s linear infinite;
-  width: max-content;
-}
-
-.brand-scroll-wrapper:hover .brand-scroll-track {
-  animation-play-state: paused;
 }
 
 /* ═══════════════════════════════════════════════════════════

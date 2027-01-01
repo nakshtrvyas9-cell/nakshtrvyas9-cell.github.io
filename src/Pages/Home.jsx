@@ -691,21 +691,16 @@ function Home() {
             </section>
 
             {/* ═══════════════════════ BRANDS ═══════════════════════ */}
-            <section className="brand-images bg-obsidian-card overflow-hidden pt-2 md:pt-12 pb-28">
+            <section className="brand-images bg-obsidian-card py-12 md:py-16">
                 {/* Section Title */}
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-black text-white uppercase tracking-wide mb-2 font-serif">
-                        Trusted <span className="font-sans font-black text-champagne normal-case">Brands</span>
+                <div className="text-center mb-10">
+                    <h2 className="text-3xl md:text-5xl font-medium text-white uppercase mb-2">
+                        Trusted <span className="font-medium text-champagne normal-case">Brands</span>
                     </h2>
-                    <p className="font-sans font-light text-champagne-muted text-sm tracking-wide">Premium products for exceptional results</p>
+                    <p className="text-sm text-champagne-muted">Premium products for exceptional results</p>
                 </div>
 
                 <BrandCarousel />
-
-                {/* Bottom decoration line */}
-                <div className="mt-8 flex justify-center">
-                    <div className="w-32 h-px bg-linear-to-r from-transparent via-champagne/40 to-transparent"></div>
-                </div>
             </section>
 
             {/* ═══════════════════════ TESTIMONIAL THEATER (SOCIAL PROOF) ═══════════════════════ */}
