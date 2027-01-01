@@ -1,7 +1,7 @@
 import Footer from './Components/Footer.jsx'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useMessage } from './Context/MessageContext.jsx'
-import { useState, useLayoutEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { ReactLenis } from '@studio-freight/react-lenis'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -53,8 +53,34 @@ function Layout() {
     // AdminLayout / StaffLayout do not mount this Layout, so their theme stays untouched.
     useLayoutEffect(() => {
         document.body.classList.add('editorial-public')
-        return () => document.body.classList.remove('editorial-public')
+        return () => {
+            document.body.classList.remove('editorial-public', 'about-in-view')
+        }
     }, [])
+
+    // Hide the fixed header's booking CTA while the About section is in view.
+    useEffect(() => {
+        const update = () => {
+            const about = document.getElementById('about')
+            if (!about) {
+                document.body.classList.remove('about-in-view')
+                return
+            }
+            const rect = about.getBoundingClientRect()
+            const inView = rect.top < window.innerHeight * 0.7 && rect.bottom > 100
+            document.body.classList.toggle('about-in-view', inView)
+        }
+        window.addEventListener('scroll', update, { passive: true })
+        window.addEventListener('resize', update)
+        const timer = setTimeout(update, 350)
+        update()
+        return () => {
+            clearTimeout(timer)
+            window.removeEventListener('scroll', update)
+            window.removeEventListener('resize', update)
+            document.body.classList.remove('about-in-view')
+        }
+    }, [location.pathname])
 
     // Cinematic Route Wipe Sequence
     useGSAP(() => {

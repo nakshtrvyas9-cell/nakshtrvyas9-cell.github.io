@@ -245,6 +245,11 @@ body.editorial-public .text-champagne-muted,
 body.editorial-public .text-white\/50,
 body.editorial-public .text-white\/40 { color: var(--color-mute) !important; }
 body.editorial-public .text-white { color: var(--color-ink) !important; }
+/* No booking CTA visible while the About section is on screen */
+body.editorial-public.about-in-view header nav ul a[href="#appointment"],
+body.editorial-public.about-in-view header .editorial-utility a[href="#appointment"] {
+  display: none !important;
+}
 body.editorial-public button.text-white,
 body.editorial-public .editorial-pill--primary,
 body.editorial-public [class*="bg-ink"] { color: #ffffff !important; }
@@ -330,6 +335,8 @@ body.editorial-public .manifesto-line span[class*="bg-clip-text"] {
   -webkit-text-fill-color: var(--color-ink) !important;
   color: var(--color-ink) !important;
 }
+body.editorial-public #about [class*="border-champagne"],
+body.editorial-public #about [class*="border-white"] { border-color: var(--color-hairline) !important; }
 body.editorial-public .about-brand-logo { border-color: var(--color-hairline) !important; }
 body.editorial-public .about-brand-logo svg { color: #111111 !important; }
 body.editorial-public .about-brand-logo span { color: var(--color-mute) !important; font-weight: 500 !important; letter-spacing: 0.08em !important; }
