@@ -23,6 +23,8 @@ function CustomerReview({ name, review, image, service }) {
                 <img
                     src={image}
                     alt={`Portrait of ${name}`}
+                    loading="lazy"
+                    decoding="async"
                     className="portrait-image w-full h-full object-contain filter grayscale transition-all duration-700 ease-luxury group-hover:grayscale-0 relative z-0"
                     onError={(e) => {
                         e.target.src = customerFallback;

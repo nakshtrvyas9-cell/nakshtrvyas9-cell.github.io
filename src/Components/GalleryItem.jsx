@@ -87,6 +87,8 @@ function GalleryItem({ img, title, barber, category }) {
                 ref={imageRef}
                 src={img}
                 alt={`${title} by ${barber}`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover origin-center"
                 style={{ filter: `url(#${filterId})` }}
                 onError={(e) => {
