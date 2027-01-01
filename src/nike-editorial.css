@@ -1,0 +1,571 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ELEGANCE — NIKE EDITORIAL DESIGN LANGUAGE (Public Pages Only)
+   Scoped to body.editorial-public so Admin/Staff dashboards keep their
+   existing Tactile Obsidian theme untouched.
+   "Photography speaks, the chrome doesn't."
+   ═══════════════════════════════════════════════════════════════════ */
+
+@theme {
+  --color-ink: #111111;
+  --color-canvas: #ffffff;
+  --color-soft-cloud: #f5f5f5;
+  --color-hairline: #cacacb;
+  --color-hairline-soft: #e5e5e5;
+  --color-charcoal: #39393b;
+  --color-mute: #707072;
+  --color-stone: #9e9ea0;
+  --color-sale: #d30005;
+  --color-success: #007d48;
+  --font-campaign: "Bebas Neue", "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-ui: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+body.editorial-public {
+  background: var(--color-canvas) !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-ui) !important;
+}
+body.editorial-public::after { opacity: 0.012 !important; }
+body.editorial-public ::selection { background: #111; color: #fff; }
+
+/* ── Utility / Typography primitives ── */
+body.editorial-public .editorial-display {
+  font-family: var(--font-campaign) !important;
+  font-weight: 500 !important;
+  line-height: 0.9 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+}
+body.editorial-public .editorial-pill,
+body.editorial-public .booking-btn {
+  border-radius: 30px !important;
+  font-family: var(--font-ui) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.18s, background-color 0.2s, color 0.2s, border-color 0.2s !important;
+}
+body.editorial-public .editorial-pill:active,
+body.editorial-public .booking-btn:active {
+  transform: scale(0.5) !important;
+  opacity: 0.5 !important;
+}
+
+/* ── Header: utility bar + primary nav ── */
+body.editorial-public header {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-bottom: 1px solid var(--color-hairline-soft) !important;
+  box-shadow: inset 0 -1px 0 var(--color-hairline-soft) !important;
+  padding-bottom: 0 !important;
+}
+body.editorial-public header .editorial-utility {
+  background: var(--color-soft-cloud);
+  color: var(--color-charcoal);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+body.editorial-public header .editorial-utility a,
+body.editorial-public header .editorial-utility button {
+  color: var(--color-charcoal);
+  font-size: 12px;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+body.editorial-public header .editorial-utility a:hover,
+body.editorial-public header .editorial-utility button:hover { color: #111; text-decoration: underline; }
+
+body.editorial-public header .logo svg path[fill="white"] { fill: #111111; }
+body.editorial-public header .logo svg path[stroke="white"] { stroke: #111111; fill: none; }
+body.editorial-public header nav ul { letter-spacing: 0 !important; font-weight: 500 !important; font-size: 16px !important; gap: 32px !important; }
+body.editorial-public header nav ul a,
+body.editorial-public header .pages a {
+  color: #111111 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body.editorial-public header nav ul a:hover,
+body.editorial-public header .pages a:hover { text-decoration: none; opacity: 0.6; }
+body.editorial-public header nav ul a.active,
+body.editorial-public header nav ul a[aria-current="page"] {
+  border-bottom: 2px solid #111111;
+  font-weight: 500 !important;
+}
+body.editorial-public header .editorial-pill--primary {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  height: 48px;
+  padding: 0 32px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+body.editorial-public header button[aria-label="Toggle mobile menu"] {
+  color: #111 !important;
+  border-radius: 9999px !important;
+}
+body.editorial-public header button[aria-label="Toggle mobile menu"] span { background: #111 !important; }
+body.editorial-public header LOGIN,
+body.editorial-public header .account a,
+body.editorial-public header .account button {
+  color: #111 !important;
+  border-radius: 30px !important;
+  font-size: 14px !important;
+}
+body.editorial-public header .account svg { color: #111 !important; }
+body.editorial-public header .account .border-b { border-color: #111 !important; }
+/* Mobile drawer */
+body.editorial-public header .fixed.inset-0.bg-obsidian,
+body.editorial-public header .bg-obsidian-surface {
+  background: #ffffff !important;
+  color: #111 !important;
+}
+body.editorial-public header .bg-obsidian-surface a { color: #111 !important; }
+
+/* ── Campaign Hero ── */
+body.editorial-public #main-hero {
+  background: #111111 !important;
+}
+body.editorial-public #main-hero > .container {
+  padding-top: 140px !important;
+}
+@media (max-width: 767px) {
+  body.editorial-public #main-hero > .container { padding-top: 120px !important; }
+}
+body.editorial-public #main-hero .heading-text h1,
+body.editorial-public #main-hero .heading-text h2,
+body.editorial-public #main-hero .heading-text h3 {
+  font-family: var(--font-campaign) !important;
+  font-weight: 500 !important;
+  line-height: 0.9 !important;
+  letter-spacing: 0 !important;
+  color: #ffffff !important;
+  font-size: clamp(3.5rem, 9vw, 7.5rem) !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+}
+body.editorial-public #main-hero [data-hero-tagline] p {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.24em !important;
+}
+body.editorial-public #main-hero [data-hero-tagline] div { background: rgba(255,255,255,.45) !important; }
+body.editorial-public #main-hero [data-hero-description] {
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+body.editorial-public #main-hero [data-hero-cta] button {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 0 !important;
+  border-radius: 30px !important;
+  height: 48px !important;
+  padding: 0 32px !important;
+  font-family: var(--font-ui) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body.editorial-public #main-hero [data-hero-cta] button:active { transform: scale(0.5) !important; opacity: 0.5 !important; }
+body.editorial-public #main-hero [data-hero-cta] > a:last-child {
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 30px !important;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ── Section surfaces: flat canvas / soft-cloud + hairlines ── */
+body.editorial-public section,
+body.editorial-public section.bg-obsidian,
+body.editorial-public section.bg-obsidian-card,
+body.editorial-public section.bg-obsidian-surface {
+  background: var(--color-canvas) !important;
+  color: var(--color-ink) !important;
+}
+body.editorial-public section:nth-of-type(even) { background: var(--color-soft-cloud) !important; }
+body.editorial-public .price-section,
+body.editorial-public .appoinment-section,
+body.editorial-public .brand-images,
+body.editorial-public .testimonial-theater-container,
+body.editorial-public .testimonial-slide {
+  background: var(--color-canvas) !important;
+  color: var(--color-ink) !important;
+}
+body.editorial-public section hr,
+body.editorial-public section .h-px { border-color: var(--color-hairline) !important; background: var(--color-hairline) !important; }
+
+/* Section eyebrow & headings (Inter 500, 32px, uppercase; campaign display reserved for hero) */
+body.editorial-public section h2,
+body.editorial-public section h3 {
+  color: var(--color-ink) !important;
+  font-family: var(--font-ui) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+}
+body.editorial-public section h1,
+body.editorial-public main h1 {
+  font-family: var(--font-ui) !important;
+  font-weight: 500 !important;
+  color: var(--color-ink) !important;
+  letter-spacing: 0 !important;
+}
+body.editorial-public section p { color: var(--color-mute) !important; }
+body.editorial-public .text-champagne,
+body.editorial-public .text-champagne-light,
+body.editorial-public [class*="text-champagne/"] { color: var(--color-ink) !important; }
+body.editorial-public #appointment h2 span { font-family: var(--font-ui) !important; font-weight: 500 !important; }
+body.editorial-public #appointment h2 { font-family: var(--font-ui) !important; font-weight: 500 !important; }
+body.editorial-public .text-champagne-muted,
+body.editorial-public .text-white\/50,
+body.editorial-public .text-white\/40 { color: var(--color-mute) !important; }
+body.editorial-public .text-white { color: var(--color-ink) !important; }
+body.editorial-public button.text-white,
+body.editorial-public .editorial-pill--primary,
+body.editorial-public [class*="bg-ink"] { color: #ffffff !important; }
+body.editorial-public button.text-white i,
+body.editorial-public button.text-white svg { color: #ffffff !important; }
+body.editorial-public #main-hero .text-white,
+body.editorial-public #main-hero .text-champagne { color: #ffffff !important; }
+
+/* ── Flat cards, zero radius, zero shadow ── */
+body.editorial-public .service-card,
+body.editorial-public .price-card,
+body.editorial-public .artisan-card,
+body.editorial-public .gallery-item,
+body.editorial-public .bg-obsidian-surface,
+body.editorial-public .bg-obsidian-card,
+body.editorial-public .bg-obsidian-elevated,
+body.editorial-public .bg-card,
+body.editorial-public .section-form,
+body.editorial-public .store-info {
+  background: var(--color-soft-cloud) !important;
+  color: var(--color-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.editorial-public .service-card img,
+body.editorial-public .gallery-item img,
+body.editorial-public .artisan-card img {
+  background: var(--color-soft-cloud) !important;
+  border-radius: 0 !important;
+}
+
+/* Contact info cards & icon circles → flat soft-cloud / ink */
+body.editorial-public [class*="from-obsidian-elevated"],
+body.editorial-public .rounded-xl {
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid var(--color-hairline-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.editorial-public [class*="from-champagne-light"] {
+  background: #111111 !important;
+  box-shadow: none !important;
+}
+body.editorial-public [class*="from-champagne-light"] svg,
+body.editorial-public [class*="from-champagne-light"] i { color: #ffffff !important; }
+body.editorial-public .bg-obsidian-surface .text-xl,
+body.editorial-public .bg-obsidian-surface h3 { color: #111111 !important; }
+
+/* ── Pill CTA hierarchy everywhere on public pages ── */
+body.editorial-public a[class*="border-champagne"],
+body.editorial-public button[class*="border-champagne"] {
+  border-radius: 30px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body.editorial-public a[class*="bg-champagne"],
+body.editorial-public button[class*="bg-champagne"] {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+  border-radius: 30px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+body.editorial-public a[class*="bg-champagne"]:active,
+body.editorial-public button[class*="bg-champagne"]:active {
+  transform: scale(0.5) !important;
+  opacity: 0.5 !important;
+}
+
+/* Keep flat contact/info cards square (not turned into pills by the CTA rule above) */
+body.editorial-public a[class*="from-obsidian-elevated"],
+body.editorial-public a[class*="border-champagne/10"] { border-radius: 0 !important; }
+
+/* ── Contact / Artisan hero banners ── */
+body.editorial-public main h1 {
+  font-family: var(--font-campaign) !important;
+  font-size: clamp(3.5rem, 10vw, 7rem) !important;
+  line-height: 0.9 !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+body.editorial-public .head-background {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--color-hairline) !important;
+  border-radius: 0 !important;
+}
+
+/* ── Booking card: Nike flat, pill inputs, inverted chips ── */
+body.editorial-public .booking-card {
+  background: #ffffff !important;
+  border: 1px solid var(--color-hairline) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 32px !important;
+}
+body.editorial-public .booking-card::before { display: none !important; }
+body.editorial-public .booking-eyebrow { color: var(--color-mute) !important; letter-spacing: 0.18em !important; font-size: 12px !important; }
+body.editorial-public .booking-title { font-family: var(--font-ui) !important; font-size: 32px !important; font-weight: 500 !important; text-transform: uppercase !important; }
+body.editorial-public .booking-title span { color: var(--color-ink) !important; }
+body.editorial-public .booking-subtitle,
+body.editorial-public .booking-label { color: var(--color-mute) !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 14px !important; }
+body.editorial-public .booking-divider { background: var(--color-hairline-soft) !important; }
+
+/* Stepper: flat tabs with ink underline */
+body.editorial-public .booking-stepper {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 0 !important;
+  border-bottom: 1px solid var(--color-hairline-soft) !important;
+}
+body.editorial-public .booking-step {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 12px 8px !important;
+  border-bottom: 2px solid transparent !important;
+  justify-content: center;
+}
+body.editorial-public .booking-step__num {
+  width: 22px !important; height: 22px !important;
+  border-radius: 9999px !important;
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid var(--color-hairline) !important;
+  color: var(--color-ink) !important;
+  font-size: 11px !important;
+}
+body.editorial-public .booking-step__label {
+  color: var(--color-mute) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body.editorial-public .booking-step.is-active,
+body.editorial-public .booking-step.is-done { border-bottom-color: #111111 !important; }
+body.editorial-public .booking-step.is-active .booking-step__num,
+body.editorial-public .booking-step.is-done .booking-step__num { background: #111111 !important; color: #ffffff !important; border-color: #111111 !important; }
+body.editorial-public .booking-step.is-active .booking-step__label,
+body.editorial-public .booking-step.is-done .booking-step__label { color: #111111 !important; }
+
+/* Inputs: soft-cloud search-pill geometry + ink focus halo */
+body.editorial-public .booking-input {
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid transparent !important;
+  border-radius: 24px !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  padding: 12px 16px !important;
+  min-height: 48px;
+  box-shadow: none !important;
+}
+body.editorial-public .booking-input::placeholder { color: var(--color-stone) !important; }
+body.editorial-public .booking-input:focus {
+  background: #ffffff !important;
+  border: 2px solid #111111 !important;
+  box-shadow: 0 0 0 12px var(--color-soft-cloud) !important;
+}
+body.editorial-public .booking-hint {
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid var(--color-hairline-soft) !important;
+  border-radius: 0 !important;
+  color: var(--color-charcoal) !important;
+  font-size: 14px !important;
+}
+body.editorial-public .booking-hint strong { color: #111111 !important; }
+
+/* Category filter chips */
+body.editorial-public .booking-tab {
+  border-radius: 30px !important;
+  height: 40px;
+  padding: 8px 16px !important;
+  border: 1px solid var(--color-hairline) !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body.editorial-public .booking-tab.is-active { background: #111111 !important; border-color: #111111 !important; color: #ffffff !important; }
+
+/* Service tiles: flat hairline rows, concentric swatch dot selection */
+body.editorial-public .booking-service-grid { gap: 0 !important; border-top: 1px solid var(--color-hairline-soft) !important; }
+body.editorial-public .booking-service-tile {
+  border: 0 !important;
+  border-bottom: 1px solid var(--color-hairline-soft) !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  padding: 16px 8px !important;
+  transform: none !important;
+}
+body.editorial-public .booking-service-tile:hover { background: var(--color-soft-cloud) !important; }
+body.editorial-public .booking-service-tile.is-selected { background: var(--color-soft-cloud) !important; box-shadow: inset 0 -2px 0 #111111 !important; }
+body.editorial-public .booking-service-name { color: #111111 !important; font-weight: 500 !important; font-size: 16px !important; }
+body.editorial-public .booking-service-price { color: var(--color-mute) !important; font-weight: 500 !important; font-size: 14px !important; }
+body.editorial-public .booking-service-check {
+  width: 12px !important; height: 12px !important;
+  border-radius: 9999px !important;
+  border: 1px solid var(--color-hairline) !important;
+  background: transparent !important;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+body.editorial-public .booking-service-tile.is-selected .booking-service-check {
+  background: #111111 !important;
+  border: 2px solid #ffffff !important;
+  outline: 2px solid #111111 !important;
+  box-shadow: 0 0 0 2px #ffffff !important;
+}
+body.editorial-public .booking-chip {
+  border-radius: 30px !important;
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid var(--color-hairline) !important;
+  color: #111111 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Buttons: ink pill primary, soft-cloud pill secondary */
+body.editorial-public .booking-btn--primary {
+  background: #111111 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  height: 48px !important;
+  font-size: 16px !important;
+}
+body.editorial-public .booking-btn--ghost {
+  background: var(--color-soft-cloud) !important;
+  border-color: transparent !important;
+  color: #111111 !important;
+  height: 48px !important;
+  font-size: 16px !important;
+}
+
+/* Summary & info: flat soft-cloud, hairline dividers */
+body.editorial-public .booking-summary,
+body.editorial-public .booking-info {
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid var(--color-hairline-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--color-charcoal) !important;
+}
+body.editorial-public .booking-summary__title { color: #111111 !important; font-weight: 500 !important; font-size: 24px !important; border-color: var(--color-hairline) !important; }
+body.editorial-public .booking-summary-row { color: var(--color-charcoal) !important; font-weight: 500 !important; }
+body.editorial-public .booking-summary-row span:last-child { color: #111111 !important; }
+body.editorial-public .booking-summary-empty { color: var(--color-mute) !important; }
+body.editorial-public .booking-total { border-color: var(--color-hairline) !important; }
+body.editorial-public .booking-total span { color: var(--color-mute) !important; }
+body.editorial-public .booking-total strong { color: #111111 !important; font-size: 24px !important; font-weight: 500 !important; }
+body.editorial-public .booking-info h4 { color: #111111 !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+
+/* ── Price List: flat white catalog rows, hairline dividers ── */
+body.editorial-public .price-list [class*="rounded-2xl"] {
+  background: #ffffff !important;
+  border: 1px solid var(--color-hairline-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.editorial-public .price-list .absolute.inset-0.z-0,
+body.editorial-public .price-list .absolute.inset-0.z-1,
+body.editorial-public .price-list .absolute.inset-0.z-50,
+body.editorial-public .price-list .bg-linear-to-r.from-transparent {
+  display: none !important;
+}
+body.editorial-public .price-list [class*="border-b"] { border-color: var(--color-hairline-soft) !important; }
+body.editorial-public .price-list [class*="text-white/85"],
+body.editorial-public .price-list [class*="text-champagne-light"] { color: #111111 !important; font-weight: 500 !important; }
+body.editorial-public .price-list [class*="bg-champagne"] { background: #111111 !important; box-shadow: none !important; }
+body.editorial-public .price-list button[class*="rounded-full"][class*="backdrop-blur"] {
+  background: var(--color-soft-cloud) !important;
+  border: 0 !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  border-radius: 9999px !important;
+}
+body.editorial-public .price-list button[class*="w-8"][class*="bg-champagne"],
+body.editorial-public .price-list button[class*="w-2"][class*="bg-white/15"] {
+  background: #111111 !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+body.editorial-public .price-list button[class*="w-2"][class*="bg-white/15"] { background: var(--color-hairline) !important; }
+
+/* ── Footer: four-column flat canvas + 9px fine print ── */
+body.editorial-public footer {
+  background: #ffffff !important;
+  border-top: 1px solid var(--color-hairline) !important;
+  color: #111111 !important;
+}
+body.editorial-public footer .logo svg path[fill="white"] { fill: #111111; }
+body.editorial-public footer .logo svg path[stroke="white"] { stroke: #111111; fill: none; }
+body.editorial-public footer a { color: var(--color-mute) !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; }
+body.editorial-public footer a:hover { color: #111111 !important; text-decoration: underline !important; }
+body.editorial-public footer > .bg-obsidian-card { display: none !important; }
+body.editorial-public footer .bg-obsidian-card { background: #ffffff !important; border-top: 1px solid var(--color-hairline) !important; }
+body.editorial-public footer p { color: var(--color-mute) !important; }
+
+/* ── Responsive display scale: 96 → 64 → 48 ── */
+@media (max-width: 1023px) {
+  body.editorial-public #main-hero .heading-text h1,
+  body.editorial-public #main-hero .heading-text h2,
+  body.editorial-public #main-hero .heading-text h3,
+  body.editorial-public main h1 { font-size: 64px !important; }
+}
+@media (max-width: 599px) {
+  body.editorial-public #main-hero .heading-text h1,
+  body.editorial-public #main-hero .heading-text h2,
+  body.editorial-public #main-hero .heading-text h3,
+  body.editorial-public main h1 { font-size: 48px !important; }
+  body.editorial-public .booking-card { padding: 20px !important; }
+}

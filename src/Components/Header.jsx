@@ -52,6 +52,12 @@ function Header({ bgImage = "bg-transparent" }) {
 
     return (
         <header className={`fixed top-0 left-0 w-full z-50 text-white pb-2 transition-colors duration-300 ${headerBg}`}>
+            {/* Nike-style utility bar */}
+            <div className="editorial-utility hidden sm:flex">
+                <a href="#appointment" onClick={(e) => { e.preventDefault(); goToSection('appointment') }}>Book an Appointment</a>
+                <a href="tel:+923001234567">Find a Salon</a>
+                <a href="mailto:info@elegance.com">Help</a>
+            </div>
             <nav>
                 <div className="flex flex-wrap justify-between items-center py-5.5 pl-6 pr-6 md:pr-13 md:pl-22 relative mt-0.5">
                     <div className="logo ">
@@ -149,9 +155,9 @@ function Header({ bgImage = "bg-transparent" }) {
                                     e.preventDefault()
                                     goToSection('appointment')
                                 }}
-                                className="hidden lg:flex bg-champagne text-white px-6 py-2 font-bold uppercase tracking-widest text-xs whitespace-nowrap hover:bg-obsidian hover:border hover:border-champagne transition-colors duration-300 overflow-hidden group"
+                                className="editorial-pill editorial-pill--primary hidden lg:flex items-center font-bold uppercase tracking-widest text-xs whitespace-nowrap group"
                             >
-                                BOOK APPOINTMENT
+                                Book Appointment
                             </a>
 
                             {/* account section */}

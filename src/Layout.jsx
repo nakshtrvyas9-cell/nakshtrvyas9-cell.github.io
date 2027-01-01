@@ -49,6 +49,13 @@ function Layout() {
     const location = useLocation()
     const curtainRef = useRef(null)
 
+    // Apply Nike editorial design language to public pages only.
+    // AdminLayout / StaffLayout do not mount this Layout, so their theme stays untouched.
+    useLayoutEffect(() => {
+        document.body.classList.add('editorial-public')
+        return () => document.body.classList.remove('editorial-public')
+    }, [])
+
     // Cinematic Route Wipe Sequence
     useGSAP(() => {
         // 1. Instantly snap to top while curtain is covering the screen
