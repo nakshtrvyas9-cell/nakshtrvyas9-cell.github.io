@@ -1,0 +1,271 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ELEGANCE ADMIN — NIKE EDITORIAL DESIGN LANGUAGE
+   Scoped to body.editorial-admin (AdminLayout only).
+   Flat white/soft-cloud chrome, ink pills, hairline dividers, Inter.
+   ═══════════════════════════════════════════════════════════════════ */
+
+body.editorial-admin {
+  background: var(--color-canvas) !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-ui) !important;
+}
+body.editorial-admin::after { opacity: 0.01 !important; }
+body.editorial-admin ::selection { background: #111; color: #fff; }
+
+/* ── Shell / Sidebar ── */
+body.editorial-admin > #root > div,
+body.editorial-admin .flex.h-screen {
+  background: #ffffff !important;
+  color: var(--color-ink) !important;
+}
+body.editorial-admin aside {
+  background: #ffffff !important;
+  border-right: 1px solid var(--color-hairline-soft) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+body.editorial-admin aside h1 { color: #111111 !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+body.editorial-admin aside h1 span { color: #111111 !important; }
+body.editorial-admin aside [class*="rounded-full"][class*="bg-champagne"] { background: #111111 !important; color: #ffffff !important; box-shadow: none !important; }
+body.editorial-admin aside nav a {
+  border-radius: 30px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  color: var(--color-mute) !important;
+  transition: all 0.18s ease !important;
+}
+body.editorial-admin aside nav a:hover { background: var(--color-soft-cloud) !important; color: #111111 !important; }
+body.editorial-admin aside nav a.active {
+  background: #111111 !important;
+  color: #ffffff !important;
+}
+body.editorial-admin aside nav a.active span { color: #ffffff !important; }
+body.editorial-admin aside nav button {
+  border-radius: 30px !important;
+  color: var(--color-mute) !important;
+  font-weight: 500 !important;
+}
+body.editorial-admin aside nav button:hover { background: var(--color-soft-cloud) !important; color: #111111 !important; }
+body.editorial-admin aside nav p { color: var(--color-stone) !important; font-weight: 500 !important; letter-spacing: 0.16em !important; }
+body.editorial-admin aside [class*="bg-white/1"],
+body.editorial-admin aside [class*="border-t"] { background: #ffffff !important; border-color: var(--color-hairline-soft) !important; backdrop-filter: none !important; }
+body.editorial-admin aside [class*="from-champagne"] {
+  background: #111111 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+}
+body.editorial-admin aside p[class*="text-white"] { color: #111111 !important; }
+body.editorial-admin aside p[class*="text-[#777]"] { color: var(--color-mute) !important; }
+body.editorial-admin aside button[class*="bg-obsidian-elevated"] {
+  background: var(--color-soft-cloud) !important;
+  border-color: var(--color-hairline) !important;
+  box-shadow: none !important;
+  color: #111111 !important;
+  border-radius: 9999px !important;
+}
+
+/* ── Top header ── */
+body.editorial-admin header {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--color-hairline-soft) !important;
+  box-shadow: inset 0 -1px 0 var(--color-hairline-soft) !important;
+  backdrop-filter: none !important;
+}
+body.editorial-admin header button { color: var(--color-charcoal) !important; border-radius: 9999px !important; }
+body.editorial-admin header button:hover { background: var(--color-soft-cloud) !important; }
+body.editorial-admin header [class*="bg-champagne"] { background: #111111 !important; box-shadow: none !important; }
+body.editorial-admin main { background: #ffffff !important; }
+
+/* ── Color neutralization (champagne → ink, obsidian → canvas/soft-cloud) ── */
+body.editorial-admin .text-champagne,
+body.editorial-admin .text-champagne-light,
+body.editorial-admin [class*="text-champagne"] { color: #111111 !important; }
+body.editorial-admin .text-white { color: #111111 !important; }
+body.editorial-admin [class*="text-[#a1a1aa]"],
+body.editorial-admin [class*="text-[#777]"],
+body.editorial-admin [class*="text-[#555]"],
+body.editorial-admin .text-champagne-muted,
+body.editorial-admin .text-white\/50 { color: var(--color-mute) !important; }
+body.editorial-admin .text-white\/60 { color: var(--color-stone) !important; }
+body.editorial-admin [class*="border-white/"],
+body.editorial-admin [class*="border-[#333]"],
+body.editorial-admin [class*="border-champagne"] { border-color: var(--color-hairline-soft) !important; }
+body.editorial-admin .bg-obsidian,
+body.editorial-admin .bg-obsidian-card,
+body.editorial-admin .bg-obsidian-surface,
+body.editorial-admin .bg-obsidian-elevated,
+body.editorial-admin [class*="bg-obsidian"],
+body.editorial-admin [class*="from-[#1a1a1a]"] {
+  background: #ffffff !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+body.editorial-admin [class*="rounded-xl"],
+body.editorial-admin [class*="rounded-2xl"],
+body.editorial-admin [class*="rounded-lg"],
+body.editorial-admin [class*="rounded-md"] { border-radius: 0 !important; box-shadow: none !important; }
+body.editorial-admin .bg-linear-to-br.from-obsidian-elevated,
+body.editorial-admin [class*="from-obsidian-elevated"] { background: var(--color-soft-cloud) !important; }
+
+/* ── Buttons: ink / soft-cloud pills only ── */
+body.editorial-admin button,
+body.editorial-admin a[class*="px-"],
+body.editorial-admin [role="button"] {
+  border-radius: 30px !important;
+  font-family: var(--font-ui) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body.editorial-admin button[class*="bg-champagne"],
+body.editorial-admin button[class*="bg-emerald"],
+body.editorial-admin a[class*="bg-champagne"] {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+  box-shadow: none !important;
+}
+body.editorial-admin button[class*="bg-champagne"]:active,
+body.editorial-admin button[class*="bg-emerald"]:active,
+body.editorial-admin a[class*="bg-champagne"]:active {
+  transform: scale(0.5) !important;
+  opacity: 0.5 !important;
+}
+body.editorial-admin button[class*="border-champagne"],
+body.editorial-admin a[class*="border-champagne"] {
+  background: var(--color-soft-cloud) !important;
+  color: #111111 !important;
+  border-color: transparent !important;
+}
+body.editorial-admin button[class*="border-champagne"]:hover,
+body.editorial-admin a[class*="border-champagne"]:hover {
+  background: #111111 !important;
+  color: #ffffff !important;
+}
+body.editorial-admin button:disabled { opacity: 0.4 !important; cursor: not-allowed !important; }
+/* Buttons keep pill geometry even when they carry a rounded-* utility class */
+body.editorial-admin button[class*="rounded-"] { border-radius: 30px !important; }
+body.editorial-admin div[class*="bg-champagne"] {
+  background: #111111 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* ── StatsCard: flat white tile, hairline border, text-only semantic deltas ── */
+body.editorial-admin [class*="from-[#1a1a1a]"] {
+  border: 1px solid var(--color-hairline-soft) !important;
+}
+body.editorial-admin [class*="animate-[shine-sweep"],
+body.editorial-admin [class*="group-hover:animate-"] { display: none !important; }
+body.editorial-admin h3[class*="text-[#777]"] { color: var(--color-mute) !important; font-size: 12px !important; font-weight: 500 !important; letter-spacing: 0.08em !important; }
+body.editorial-admin h3[class*="text-lg"] { color: #111111 !important; font-size: 32px !important; font-weight: 500 !important; }
+body.editorial-admin [class*="ring-1"][class*="rounded-xl"] {
+  background: var(--color-soft-cloud) !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+}
+body.editorial-admin [class*="text-emerald-400"] { color: var(--color-success) !important; background: none !important; border-color: var(--color-hairline-soft) !important; }
+body.editorial-admin [class*="text-rose-400"] { color: var(--color-sale) !important; background: none !important; border-color: var(--color-hairline-soft) !important; }
+
+/* ── Inputs / Selects / Search pills ── */
+body.editorial-admin input,
+body.editorial-admin select,
+body.editorial-admin textarea {
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid transparent !important;
+  border-radius: 24px !important;
+  color: #111111 !important;
+  font-family: var(--font-ui) !important;
+  box-shadow: none !important;
+}
+body.editorial-admin input::placeholder,
+body.editorial-admin textarea::placeholder { color: var(--color-stone) !important; }
+body.editorial-admin input:focus,
+body.editorial-admin select:focus,
+body.editorial-admin textarea:focus {
+  background: #ffffff !important;
+  border: 2px solid #111111 !important;
+  box-shadow: 0 0 0 12px var(--color-soft-cloud) !important;
+  outline: none !important;
+}
+body.editorial-admin input[type="date"],
+body.editorial-admin input[type="time"] { color-scheme: light !important; }
+body.editorial-admin label { color: var(--color-mute) !important; font-weight: 500 !important; }
+body.editorial-admin input[class*="rounded-"],
+body.editorial-admin select[class*="rounded-"],
+body.editorial-admin textarea[class*="rounded-"] { border-radius: 24px !important; }
+body.editorial-admin input[class*="border-"],
+body.editorial-admin select[class*="border-"],
+body.editorial-admin textarea[class*="border-"] { border: 1px solid transparent !important; }
+body.editorial-admin button[class*="bg-obsidian-elevated"] {
+  background: var(--color-soft-cloud) !important;
+  color: #111111 !important;
+  border-color: transparent !important;
+}
+
+/* ── Tables & rows: hairline dividers, flat text ── */
+body.editorial-admin table { border-collapse: collapse !important; }
+body.editorial-admin th {
+  color: var(--color-mute) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  border-bottom: 1px solid var(--color-hairline) !important;
+}
+body.editorial-admin td {
+  color: #111111 !important;
+  border-bottom: 1px solid var(--color-hairline-soft) !important;
+}
+body.editorial-admin [class*="divide-y"] > * { border-color: var(--color-hairline-soft) !important; }
+body.editorial-admin [class*="hover:bg-white/5"]:hover { background: var(--color-soft-cloud) !important; }
+
+/* ── Status badges / chips: flat neutral pills + semantic text only ── */
+body.editorial-admin [class*="bg-emerald-500/"],
+body.editorial-admin [class*="bg-rose-500/"],
+body.editorial-admin [class*="bg-amber-500/"],
+body.editorial-admin [class*="bg-yellow-500/"],
+body.editorial-admin [class*="bg-blue-500/"] {
+  background: var(--color-soft-cloud) !important;
+  border: 1px solid var(--color-hairline-soft) !important;
+  box-shadow: none !important;
+  border-radius: 30px !important;
+}
+body.editorial-admin [class*="text-emerald-"],
+body.editorial-admin [class*="text-green-"] { color: var(--color-success) !important; }
+body.editorial-admin [class*="text-rose-"],
+body.editorial-admin [class*="text-red-"] { color: var(--color-sale) !important; }
+body.editorial-admin [class*="text-amber-"],
+body.editorial-admin [class*="text-yellow-"] { color: var(--color-charcoal) !important; }
+body.editorial-admin span[class*="bg-champagne"],
+body.editorial-admin p[class*="bg-champagne"],
+body.editorial-admin [class*="bg-champagne/10"],
+body.editorial-admin [class*="bg-champagne/15"],
+body.editorial-admin [class*="bg-champagne/20"],
+body.editorial-admin [class*="bg-amber-500/"] {
+  background: var(--color-soft-cloud) !important;
+  color: #111111 !important;
+  border: 1px solid var(--color-hairline-soft) !important;
+  border-radius: 30px !important;
+  box-shadow: none !important;
+}
+body.editorial-admin [class*="text-blue-"] { color: var(--color-ink) !important; }
+
+/* ── Modals / Drawers / Menus ── */
+body.editorial-admin [class*="bg-black/70"],
+body.editorial-admin [class*="bg-black/60"] { background: rgba(17, 17, 17, 0.55) !important; backdrop-filter: none !important; }
+body.editorial-admin [class*="fixed"][class*="bg-obsidian-surface"],
+body.editorial-admin [class*="fixed"][class*="bg-obsidian-elevated"] {
+  background: #ffffff !important;
+  border: 1px solid var(--color-hairline) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* ── Notification toast ── */
+body.editorial-admin .fixed.top-20 {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}

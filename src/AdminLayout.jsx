@@ -49,6 +49,12 @@ function AdminLayout() {
     const { logout, currentUser } = useAuth()
     const navigate = useNavigate()
 
+    // Apply Nike editorial design language to the Admin panel only.
+    useLayoutEffect(() => {
+        document.body.classList.add('editorial-admin')
+        return () => document.body.classList.remove('editorial-admin')
+    }, [])
+
     const handleLogout = () => {
         logout()
         navigate('/login')
