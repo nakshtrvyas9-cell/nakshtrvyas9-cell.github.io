@@ -109,18 +109,6 @@ function Header({ bgImage = "bg-transparent" }) {
                                 </a>
                             </li>
                             <li>
-                                <a
-                                    href="#about"
-                                    onClick={(e) => {
-                                        e.preventDefault()
-                                        goToSection('about')
-                                    }}
-                                    className='text-white hover:text-champagne transition-colors'
-                                >
-                                    About
-                                </a>
-                            </li>
-                            <li>
                                 <NavLink
                                     to="/contact"
                                     className={({ isActive }) =>
@@ -315,22 +303,6 @@ function Header({ bgImage = "bg-transparent" }) {
                                             <span className="flex items-center gap-3">
                                                 <i className="fas fa-cut w-5"></i>
                                                 Services
-                                            </span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a
-                                            href="#about"
-                                            onClick={(e) => {
-                                                e.preventDefault()
-                                                goToSection('about')
-                                                closeMobileMenu()
-                                            }}
-                                            className='block py-4 px-4 uppercase tracking-wide border-l-4 transition-all duration-300 text-gray-300 border-transparent hover:text-champagne hover:border-champagne hover:bg-gray-900/30 hover:translate-x-2'
-                                        >
-                                            <span className="flex items-center gap-3">
-                                                <i className="fas fa-info-circle w-5"></i>
-                                                About
                                             </span>
                                         </a>
                                     </li>

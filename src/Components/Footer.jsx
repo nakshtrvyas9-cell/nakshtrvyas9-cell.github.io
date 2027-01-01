@@ -36,7 +36,6 @@ function Footer() {
                   <ul className="space-y-2 text-sm text-mute">
                     <li><a href="tel:+923001234567" className="hover:text-ink hover:underline">+92 300 1234567</a></li>
                     <li><a href="mailto:info@elegance.com" className="hover:text-ink hover:underline">info@elegance.com</a></li>
-                    <li><button onClick={() => goToSection('about')} className="hover:text-ink hover:underline">Our Story</button></li>
                     <li><NavLink to="/login" className="hover:text-ink hover:underline">Sign In</NavLink></li>
                   </ul>
                 </div>

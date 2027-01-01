@@ -19,10 +19,8 @@ import {
 
 import barberImg from '../assets/BARBER.webp'
 import Landing from '../assets/Landing.webp'
-import About from '../assets/About.webp'
 import salonHero from '../assets/salon-hero.webp'
 import salonInterior from '../assets/salon-interior.webp'
-import BrandLogo from '../Components/BrandLogo.jsx'
 import serviceHaircut from '../assets/services/service-haircut.webp'
 import serviceStyling from '../assets/services/service-styling.webp'
 import serviceColoring from '../assets/services/service-coloring.webp'
@@ -45,7 +43,6 @@ import { useStaff } from '../Context/StaffContext.jsx'
 
 function Home() {
     const heroRef = useRef(null)
-    const aboutRef = useRef(null)
 
     // Initialize Magnetic interaction engine
     useMagnetic();
@@ -201,57 +198,6 @@ function Home() {
                     }
                 });
             });
-        }
-
-        // ──────── ABOUT SECTION ANIMATIONS ────────
-        if (aboutRef.current) {
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: aboutRef.current,
-                    start: "top 75%",
-                    toggleActions: "play reverse play reverse",
-                }
-            });
-
-            // Image Reveal (Mask sliding away)
-            tl.to('.about-image-mask', {
-                yPercent: -100,
-                duration: 1.5,
-                ease: "power4.inOut"
-            }, 0);
-
-            // Large ELEGANCE text parallax via ScrollTrigger scrub directly on the element
-            gsap.to('.about-bg-text', {
-                yPercent: -30,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: aboutRef.current,
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: 1.5, // Parallax roughly 1.5x
-                }
-            });
-
-            // Manifesto Line-by-Line Reveal
-            tl.fromTo('.manifesto-line',
-                { y: 40, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 1.2,
-                    stagger: 0.15,
-                    ease: "power4.out" // Closest standard GSAP to var(--ease-luxury)
-                }, 0.2
-            );
-
-
-
-            // Floating Heritage Card entrance
-            tl.fromTo('.heritage-card',
-                { y: 30, opacity: 0 },
-                { y: 0, opacity: 1, duration: 1, ease: "power4.out" },
-                1.0
-            );
         }
 
         // ──────── TESTIMONIAL THEATER (UNIVERSAL HORIZONTAL SCROLL) ────────
@@ -501,96 +447,6 @@ function Home() {
                                     <span className="font-sans text-white/30 text-[6px] sm:text-[9px] lg:text-[11px] uppercase tracking-tightest sm:tracking-[0.2em]  sm:mt-0 font-semibold">{stat.label}</span>
                                 </div>
                             ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ═══════════════════════ ABOUT EDITORIAL SPREAD ═══════════════════════ */}
-            <section
-                ref={aboutRef}
-                className='about relative bg-obsidian text-white overflow-hidden py-20 md:py-28 md:pb-36'
-                id='about'
-            >
-                {/* Decorative Background Text */}
-                <div className="absolute top-0 left-0 w-full h-full flex justify-center items-center pointer-events-none z-0 overflow-hidden">
-                    <h2 className="about-bg-text font-serif text-[15vw] leading-none text-white/2 font-black uppercase whitespace-nowrap select-none">
-                        Elegance
-                    </h2>
-                </div>
-
-                <div className="container mx-auto px-8 md:px-12 lg:px-20 relative z-10">
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-center">
-
-                        {/* Left Column: Image Composition */}
-                        <div className="md:col-span-12 lg:col-span-6 relative flex justify-center md:justify-start z-20">
-                            <div className="relative w-full max-w-sm md:max-w-md lg:max-w-xl overflow-hidden rounded-sm mx-auto md:mx-0">
-                                {/* The Image Mask */}
-                                <div className="about-image-mask absolute inset-0 bg-obsidian z-10 origin-top"></div>
-                                <img
-                                    src={About}
-                                    alt="Elegance Master Barber"
-                                    className="w-full h-auto block object-contain grayscale hover:grayscale-0 transition-all duration-1000 ease-luxury relative"
-                                />
-                            </div>
-
-                            {/* Tactile Glassmorphism Detail */}
-                            <div className="heritage-card absolute -bottom-6 right-0 md:-right-8 lg:-right-12 backdrop-blur-xl bg-obsidian-card/40 border border-white/10 p-6 shadow-2xl z-20 w-48 rounded-sm">
-                                <p className="font-sans text-champagne text-xs tracking-[0.3em] uppercase mb-2 font-bold">Heritage</p>
-                                <p className="font-serif text-3xl text-white font-light">Est. 2011</p>
-                                <div className="w-12 h-px bg-champagne/30 mt-4"></div>
-                            </div>
-                        </div>
-
-                        {/* Right Column: Brand Manifesto */}
-                        <div className="md:col-span-12 lg:col-span-6 flex flex-col justify-center mt-12 md:mt-0 md:pl-8 lg:pl-16">
-
-                            {/* Official Elegance Brand Logo */}
-                            <div className="manifesto-line about-brand-logo flex items-center gap-5 mb-8 pb-6 border-b border-champagne/30">
-                                <BrandLogo width={132} height={62} className="text-champagne shrink-0" />
-                                <div className="flex flex-col gap-1">
-                                    <span className="font-sans text-champagne text-[10px] tracking-[0.3em] uppercase font-bold">Elegance Salon</span>
-                                    <span className="font-sans text-white/50 text-xs tracking-widest uppercase">Est. 2011 · Lahore</span>
-                                </div>
-                            </div>
-
-                            <h3 className="manifesto-line font-serif italic text-champagne text-2xl lg:text-3xl font-light mb-6">
-                                Our Philosophy
-                            </h3>
-
-                            <h2 className="manifesto-line font-sans font-black text-white text-4xl md:text-5xl lg:text-6xl uppercase mb-10">
-                                The Art of <br />
-                                <span className="font-serif block text-transparent bg-clip-text bg-linear-to-r from-white via-champagne to-white/50 text-5xl tracking-tighter">Masculine Grooming</span>
-                            </h2>
-
-                            {/* Brand Manifesto Text with Drop Cap */}
-                            <div className="manifesto-content max-w-xl">
-                                <p className="manifesto-line font-sans font-light text-white/70 text-base md:text-lg leading-[1.8] mb-6 tracking-wide">
-                                    <span className="float-left text-6xl font-serif text-champagne pr-3 pb-2 leading-none mt-1">E</span>
-                                    legance has been at the forefront of men's grooming, setting the standard for the style-conscious gentleman in Karachi. Our dedication lies in empowering every individual to look and feel exceptional every day, stepping out with enduring confidence.
-                                </p>
-
-                                <p className="manifesto-line font-sans font-light text-white/50 text-sm md:text-base leading-[1.8] mb-12 tracking-wide pl-4 border-l border-champagne/30">
-                                    We seamlessly merge the heritage of traditional barbering with the sophisticated amenities of a premium, full-service salon concept.
-                                </p>
-                            </div>
-
-                            {/* Lucide Icons Strip */}
-                            <div className="manifesto-line flex justify-between md:justify-start lg:gap-38 mt-3">
-                                <div className="flex flex-col items-center group">
-                                    <Scissors className="text-champagne mb-3 transition-transform duration-500 ease-luxury group-hover:scale-110" size={40} strokeWidth={1} />
-                                    <span className="font-sans text-white/40 text-[9px] tracking-[0.2em] uppercase font-semibold pl-1">Haircut</span>
-                                </div>
-                                <div className="flex flex-col items-center group">
-                                    <Waves className="text-champagne mb-3 transition-transform duration-500 ease-luxury group-hover:scale-110" size={40} strokeWidth={1} />
-                                    <span className="font-sans text-white/40 text-[10px] tracking-[0.2em] uppercase font-semibold pl-1.5">Shaving</span>
-                                </div>
-                                <div className="flex flex-col items-center group">
-                                    <Sparkles className="text-champagne mb-3 transition-transform duration-500 ease-luxury group-hover:scale-110" size={40} strokeWidth={1} />
-                                    <span className="font-sans text-white/40 text-[10px] tracking-[0.2em] uppercase font-semibold pl-1.5">Facials</span>
-                                </div>
-                            </div>
-
                         </div>
                     </div>
                 </div>
