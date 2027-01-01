@@ -1,23 +1,26 @@
 import { brands } from '../data/brands.js'
 
-/** Static, flat grid of authentic partner brand logos — no marquee, fade, grayscale or shadow effects. */
+/** Single-line smooth logo marquee using authentic partner logos — flat, sharp, no fade/grayscale/shadow. */
 function BrandCarousel() {
     return (
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-20">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-                {brands.map((brand) => (
-                    <div
-                        key={brand.id}
-                        className={`aspect-[4/3] border border-hairline-soft flex flex-col items-center justify-center p-5 ${brand.onDark ? 'bg-ink' : 'bg-soft-cloud'}`}
-                    >
-                        <img
-                            src={brand.img}
-                            alt={brand.name}
-                            title={brand.name}
-                            loading="lazy"
-                            className="max-h-16 md:max-h-20 max-w-full w-auto object-contain"
-                        />
-                        <span className="sr-only">{brand.name}</span>
+        <div className="brand-marquee relative overflow-hidden border-y border-hairline-soft bg-canvas">
+            <div className="brand-marquee-track flex w-max">
+                {[0, 1].map((copy) => (
+                    <div className="flex shrink-0" key={copy} aria-hidden={copy === 1}>
+                        {brands.map((brand) => (
+                            <div
+                                key={`${copy}-${brand.id}`}
+                                className={`w-56 md:w-72 h-28 md:h-32 shrink-0 border-r border-hairline-soft flex items-center justify-center px-6 ${brand.onDark ? 'bg-ink' : 'bg-soft-cloud'}`}
+                            >
+                                <img
+                                    src={brand.img}
+                                    alt={copy === 0 ? brand.name : ''}
+                                    title={brand.name}
+                                    loading="lazy"
+                                    className="max-h-14 md:max-h-16 max-w-full w-auto object-contain"
+                                />
+                            </div>
+                        ))}
                     </div>
                 ))}
             </div>

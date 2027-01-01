@@ -188,6 +188,25 @@ html.lenis body {
   animation: scale-reveal 1.2s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
+/* Single-line brand logo marquee (seamless, smooth, no visual effects) */
+@keyframes brand-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.brand-marquee-track {
+  animation: brand-marquee-scroll 22s linear infinite;
+  will-change: transform;
+}
+
+.brand-marquee:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track { animation: none; }
+}
+
 /* StatsCard shine sweep */
 @keyframes shine-sweep {
   0% {
